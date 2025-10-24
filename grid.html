@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Grid - Aula de CSS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="grid.css">
+</head>
+<body>
+
+  <header>
+    <h1>CSS Grid - Aula de CSS</h1>
+    <a href="index.html">⬅ Voltar ao Hub</a>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>O que é o CSS Grid?</h2>
+      <p>
+        O <strong>CSS Grid</strong> é um sistema de layout bidimensional que permite 
+        criar layouts complexos usando linhas e colunas simultaneamente.
+      </p>
+      <p>
+        Diferente do Flexbox (unidimensional), o Grid trabalha em <strong>duas dimensões</strong>: 
+        linhas (horizontal) <strong>E</strong> colunas (vertical) ao mesmo tempo.
+      </p>
+      <p>Principais vantagens:</p>
+      <ul>
+        <li>Controle total sobre linhas e colunas;</li>
+        <li>Layouts complexos com código simples;</li>
+        <li>Itens podem ocupar múltiplas células;</li>
+        <li>Facilita layouts responsivos;</li>
+        <li>Menos dependência de frameworks.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Conceitos Básicos</h2>
+      <p>
+        Para usar Grid, definimos um <strong>grid container</strong> 
+        (elemento pai) e seus <strong>grid items</strong> (elementos filhos).
+      </p>
+      <pre><code>.container {
+  display: grid;
+}</code></pre>
+      <p>
+        Elementos importantes do Grid:
+      </p>
+      <ul>
+        <li><strong>Grid Lines</strong> — linhas que dividem o grid (verticais e horizontais);</li>
+        <li><strong>Grid Track</strong> — espaço entre duas linhas (uma coluna ou linha);</li>
+        <li><strong>Grid Cell</strong> — uma célula única do grid;</li>
+        <li><strong>Grid Area</strong> — área retangular composta por uma ou mais células.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Propriedades do Container (Pai)</h2>
+      
+      <h3>1. grid-template-columns e grid-template-rows</h3>
+      <p>Define o número e tamanho das colunas e linhas.</p>
+      <div class="demo grid-basic">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+        <div class="grid-item">5</div>
+        <div class="grid-item">6</div>
+      </div>
+      <pre><code>grid-template-columns: 100px 200px 100px; /* 3 colunas */
+grid-template-columns: 1fr 2fr 1fr; /* frações flexíveis */
+grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+grid-template-rows: 100px 150px; /* 2 linhas */</code></pre>
+
+      <h3>2. Unidade fr (fraction)</h3>
+      <p>A unidade <code>fr</code> representa uma fração do espaço disponível.</p>
+      <div class="demo grid-fr">
+        <div class="grid-item">1fr</div>
+        <div class="grid-item">2fr</div>
+        <div class="grid-item">1fr</div>
+      </div>
+      <pre><code>/* A coluna do meio é 2x maior que as laterais */
+grid-template-columns: 1fr 2fr 1fr;</code></pre>
+
+      <h3>3. gap (espaçamento)</h3>
+      <p>Define o espaço entre as células do grid.</p>
+      <div class="demo grid-gap">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+      </div>
+      <pre><code>gap: 20px; /* espaço igual em linhas e colunas */
+gap: 10px 20px; /* linha coluna */
+column-gap: 20px; /* apenas entre colunas */
+row-gap: 10px; /* apenas entre linhas */</code></pre>
+
+      <h3>4. grid-auto-flow</h3>
+      <p>Define como os itens são automaticamente colocados no grid.</p>
+      <pre><code>grid-auto-flow: row; /* preenche linha por linha (padrão) */
+grid-auto-flow: column; /* preenche coluna por coluna */
+grid-auto-flow: dense; /* preenche espaços vazios */</code></pre>
+
+      <h3>5. Alinhamento no Grid</h3>
+      <div class="demo grid-align">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+      </div>
+      <pre><code>/* Alinhamento dos itens dentro das células */
+justify-items: start | center | end | stretch;
+align-items: start | center | end | stretch;
+
+/* Alinhamento do grid dentro do container */
+justify-content: start | center | end | space-between;
+align-content: start | center | end | space-between;
+
+/* Atalho para centralizar */
+place-items: center; /* align + justify items */
+place-content: center; /* align + justify content */</code></pre>
+    </section>
+
+    <section>
+      <h2>Propriedades dos Itens (Filhos)</h2>
+      
+      <h3>1. grid-column e grid-row</h3>
+      <p>Define onde o item começa e termina.</p>
+      <div class="demo grid-span">
+        <div class="grid-item span-col">Item 1 (2 colunas)</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item span-row">4 (2 linhas)</div>
+        <div class="grid-item">5</div>
+      </div>
+      <pre><code>.item {
+  grid-column: 1 / 3; /* da linha 1 até a 3 (ocupa 2 colunas) */
+  grid-column: span 2; /* ocupa 2 colunas */
+  grid-row: 1 / 3; /* ocupa 2 linhas */
+}</code></pre>
+
+      <h3>2. grid-area</h3>
+      <p>Atalho para definir posição usando nomes ou coordenadas.</p>
+      <pre><code>/* Com coordenadas */
+grid-area: 1 / 1 / 3 / 3; /* linha-início / coluna-início / linha-fim / coluna-fim */
+
+/* Com nomes (definidos no container) */
+grid-area: header;</code></pre>
+    </section>
+
+    <section>
+      <h2>Grid com Template Areas</h2>
+      <p>Forma visual e intuitiva de criar layouts.</p>
+      <div class="demo grid-areas">
+        <div class="grid-item area-header">Header</div>
+        <div class="grid-item area-sidebar">Sidebar</div>
+        <div class="grid-item area-main">Main</div>
+        <div class="grid-item area-footer">Footer</div>
+      </div>
+      <pre><code>.container {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main main"
+    "footer footer footer";
+  grid-template-columns: 200px 1fr 1fr;
+  gap: 10px;
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }</code></pre>
+    </section>
+
+    <section>
+      <h2>Funções Úteis</h2>
+      
+      <h3>1. repeat()</h3>
+      <p>Repete um padrão de colunas ou linhas.</p>
+      <pre><code>grid-template-columns: repeat(4, 1fr); /* 4 colunas iguais */
+grid-template-columns: repeat(3, 100px 200px); /* padrão alternado */</code></pre>
+
+      <h3>2. minmax()</h3>
+      <p>Define tamanho mínimo e máximo.</p>
+      <div class="demo grid-minmax">
+        <div class="grid-item">Min 100px</div>
+        <div class="grid-item">Min 100px</div>
+        <div class="grid-item">Min 100px</div>
+      </div>
+      <pre><code>grid-template-columns: repeat(3, minmax(100px, 1fr));
+/* Cada coluna tem no mínimo 100px e cresce até 1fr */</code></pre>
+
+      <h3>3. auto-fit e auto-fill</h3>
+      <p>Cria colunas responsivas automaticamente.</p>
+      <div class="demo grid-auto">
+        <div class="grid-item">1</div>
+        <div class="grid-item">2</div>
+        <div class="grid-item">3</div>
+        <div class="grid-item">4</div>
+        <div class="grid-item">5</div>
+        <div class="grid-item">6</div>
+      </div>
+      <pre><code>/* Auto-fit: colapsa colunas vazias */
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+/* Auto-fill: mantém colunas vazias */
+grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));</code></pre>
+    </section>
+
+    <section>
+      <h2>Exemplo Prático: Layout Completo</h2>
+      <div class="demo grid-layout">
+        <div class="grid-item layout-header">Header</div>
+        <div class="grid-item layout-nav">Nav</div>
+        <div class="grid-item layout-main">Main Content</div>
+        <div class="grid-item layout-aside">Aside</div>
+        <div class="grid-item layout-footer">Footer</div>
+      </div>
+      <pre><code>.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr 250px;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header header"
+    "nav main aside"
+    "footer footer footer";
+  gap: 15px;
+  min-height: 400px;
+}</code></pre>
+    </section>
+
+    <section>
+      <h2>Grid vs Flexbox: Quando Usar?</h2>
+      <div class="comparison">
+        <div>
+          <h3>Use Flexbox quando:</h3>
+          <ul>
+            <li>Layout é unidimensional (linha OU coluna);</li>
+            <li>Itens têm tamanhos dinâmicos;</li>
+            <li>Precisa de alinhamento simples;</li>
+            <li>Componentes pequenos (menus, botões).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Use Grid quando:</h3>
+          <ul>
+            <li>Layout é bidimensional (linhas E colunas);</li>
+            <li>Precisa de estrutura complexa;</li>
+            <li>Controle preciso de posicionamento;</li>
+            <li>Layouts de página completa.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Atividade Prática</h2>
+      <p>Crie um layout de página completo com Grid contendo:</p>
+      <ul>
+        <li>Header ocupando toda a largura;</li>
+        <li>Sidebar fixa de 250px;</li>
+        <li>Área principal responsiva;</li>
+        <li>Footer ocupando toda a largura;</li>
+        <li>Use <code>grid-template-areas</code> para organizar;</li>
+        <li>Adicione <code>auto-fit</code> em uma galeria de imagens.</li>
+      </ul>
+      <p>
+        <strong>Desafio:</strong> Faça o layout se reorganizar completamente 
+        em telas pequenas usando apenas Grid (sem media queries no HTML).
+      </p>
+    </section>
+
+    <section class="teste-css">
+      <h2>🧩 Área de Testes</h2>
+      <p>Altere as classes abaixo no arquivo <strong>grid.css</strong> para experimentar!</p>
+
+      <div class="teste-container">
+        <div class="caixa caixa1">.caixa1</div>
+        <div class="caixa caixa2">.caixa2</div>
+        <div class="caixa caixa3">.caixa3</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🎮 Treine Suas Habilidades</h2>
+      <p>
+        <a href="https://cssgridgarden.com/" target="_blank" style="color: #00d8ff; font-weight: bold; font-size: 1.1rem;">
+          🥕 CSS Grid Garden - Aprenda Grid cultivando sua horta!
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Desenvolvido por Prof. Dionatan Inhoato Markiu — © 2025</p>
+  </footer>
+
+</body>
+</html>

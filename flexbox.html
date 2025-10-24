@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flexbox - Aula de CSS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="flexbox.css">
+</head>
+<body>
+
+  <header>
+    <h1>Flexbox - Aula de CSS</h1>
+    <a href="index.html">⬅ Voltar ao Hub</a>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>O que é o Flexbox?</h2>
+      <p>
+        O <strong>Flexbox</strong> (Flexible Box Layout) é um modelo de layout unidimensional 
+        que facilita o alinhamento e distribuição de espaço entre itens em um contêiner, 
+        mesmo quando seus tamanhos são desconhecidos ou dinâmicos.
+      </p>
+      <p>
+        Ele funciona em <strong>uma dimensão por vez</strong>: ou em linha (horizontal) 
+        ou em coluna (vertical).
+      </p>
+      <p>Principais vantagens:</p>
+      <ul>
+        <li>Facilita o alinhamento vertical e horizontal;</li>
+        <li>Permite distribuir espaço automaticamente;</li>
+        <li>Itens podem crescer ou encolher conforme necessário;</li>
+        <li>Ordem visual pode ser alterada sem mudar o HTML.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Conceitos Básicos</h2>
+      <p>
+        Para usar Flexbox, definimos um <strong>flex container</strong> 
+        (elemento pai) e seus <strong>flex items</strong> (elementos filhos).
+      </p>
+      <pre><code>.container {
+  display: flex;
+}</code></pre>
+      <p>
+        Existem dois eixos principais:
+      </p>
+      <ul>
+        <li><strong>Main Axis (Eixo Principal)</strong> — direção dos itens (horizontal por padrão);</li>
+        <li><strong>Cross Axis (Eixo Transversal)</strong> — perpendicular ao eixo principal.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Propriedades do Container (Pai)</h2>
+      
+      <h3>1. flex-direction</h3>
+      <p>Define a direção dos itens no container.</p>
+      <div class="demo flex-row">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+      </div>
+      <pre><code>flex-direction: row; /* padrão - horizontal */
+flex-direction: column; /* vertical */
+flex-direction: row-reverse; /* horizontal invertido */
+flex-direction: column-reverse; /* vertical invertido */</code></pre>
+
+      <h3>2. justify-content</h3>
+      <p>Alinha os itens ao longo do eixo principal.</p>
+      <div class="demo flex-justify-start">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+      </div>
+      <pre><code>justify-content: flex-start; /* início */
+justify-content: flex-end; /* fim */
+justify-content: center; /* centro */
+justify-content: space-between; /* espaço entre */
+justify-content: space-around; /* espaço ao redor */
+justify-content: space-evenly; /* espaço uniforme */</code></pre>
+
+      <h3>3. align-items</h3>
+      <p>Alinha os itens ao longo do eixo transversal.</p>
+      <div class="demo flex-align-center">
+        <div class="item" style="height: 60px;">1</div>
+        <div class="item" style="height: 80px;">2</div>
+        <div class="item" style="height: 100px;">3</div>
+      </div>
+      <pre><code>align-items: stretch; /* estica (padrão) */
+align-items: flex-start; /* início */
+align-items: flex-end; /* fim */
+align-items: center; /* centro */
+align-items: baseline; /* linha de base do texto */</code></pre>
+
+      <h3>4. flex-wrap</h3>
+      <p>Define se os itens devem quebrar para a próxima linha.</p>
+      <div class="demo flex-wrap">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+        <div class="item">6</div>
+      </div>
+      <pre><code>flex-wrap: nowrap; /* não quebra (padrão) */
+flex-wrap: wrap; /* quebra para baixo */
+flex-wrap: wrap-reverse; /* quebra para cima */</code></pre>
+
+      <h3>5. gap</h3>
+      <p>Define o espaçamento entre os itens.</p>
+      <div class="demo flex-gap">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+      </div>
+      <pre><code>gap: 20px; /* espaço entre todos os itens */
+gap: 10px 20px; /* linha coluna */</code></pre>
+    </section>
+
+    <section>
+      <h2>Propriedades dos Itens (Filhos)</h2>
+      
+      <h3>1. flex-grow</h3>
+      <p>Define o quanto um item pode crescer em relação aos outros.</p>
+      <div class="demo flex-grow-demo">
+        <div class="item">1</div>
+        <div class="item grow-2">2 (grow: 2)</div>
+        <div class="item">3</div>
+      </div>
+      <pre><code>.item {
+  flex-grow: 1; /* todos crescem igualmente */
+}
+.item-especial {
+  flex-grow: 2; /* cresce 2x mais */
+}</code></pre>
+
+      <h3>2. flex-shrink</h3>
+      <p>Define o quanto um item pode encolher quando necessário.</p>
+      <pre><code>flex-shrink: 1; /* encolhe (padrão) */
+flex-shrink: 0; /* não encolhe */</code></pre>
+
+      <h3>3. flex-basis</h3>
+      <p>Define o tamanho inicial do item antes da distribuição de espaço.</p>
+      <pre><code>flex-basis: 200px; /* tamanho inicial */
+flex-basis: auto; /* baseado no conteúdo (padrão) */</code></pre>
+
+      <h3>4. flex (shorthand)</h3>
+      <p>Combina grow, shrink e basis em uma propriedade.</p>
+      <pre><code>flex: 1; /* equivale a flex: 1 1 0 */
+flex: 0 0 200px; /* não cresce, não encolhe, 200px de base */</code></pre>
+
+      <h3>5. align-self</h3>
+      <p>Permite que um item específico tenha alinhamento diferente.</p>
+      <div class="demo flex-align-self">
+        <div class="item">1</div>
+        <div class="item self-end">2 (align-self: flex-end)</div>
+        <div class="item">3</div>
+      </div>
+      <pre><code>align-self: flex-start;
+align-self: flex-end;
+align-self: center;
+align-self: stretch;</code></pre>
+    </section>
+
+    <section>
+      <h2>Exemplo Prático: Layout Responsivo</h2>
+      <div class="demo flex-layout">
+        <div class="card-flex">Card 1</div>
+        <div class="card-flex">Card 2</div>
+        <div class="card-flex">Card 3</div>
+      </div>
+      <pre><code>.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  flex: 1 1 250px; /* cresce, encolhe, base de 250px */
+  min-width: 250px;
+}</code></pre>
+    </section>
+
+    <section>
+      <h2>Atividade Prática</h2>
+      <p>Crie um layout com Flexbox contendo:</p>
+      <ul>
+        <li>Um cabeçalho com logo à esquerda e menu à direita;</li>
+        <li>Uma seção de cards que se reorganiza automaticamente;</li>
+        <li>Um footer centralizado verticalmente;</li>
+        <li>Use <code>flex-grow</code> e <code>flex-shrink</code> para elementos dinâmicos.</li>
+      </ul>
+      <p>
+        <strong>Desafio:</strong> Faça tudo sem usar <code>margin</code> para espaçamento, 
+        apenas <code>gap</code> e propriedades do Flexbox.
+      </p>
+    </section>
+
+    <section class="teste-css">
+      <h2>🧩 Área de Testes</h2>
+      <p>Altere as classes abaixo no arquivo <strong>flexbox.css</strong> para experimentar!</p>
+
+      <div class="teste-container">
+        <div class="caixa caixa1">.caixa1</div>
+        <div class="caixa caixa2">.caixa2</div>
+        <div class="caixa caixa3">.caixa3</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🎮 Treine Suas Habilidades</h2>
+      <p>
+        <a href="https://flexboxfroggy.com/" target="_blank" style="color: #00d8ff; font-weight: bold; font-size: 1.1rem;">
+          🐸 Flexbox Froggy - Aprenda Flexbox de forma divertida!
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Desenvolvido por Prof. Dionatan Inhoato Markiu — © 2025</p>
+  </footer>
+
+</body>
+</html>
